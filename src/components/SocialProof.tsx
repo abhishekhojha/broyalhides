@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 const ugcPhotos = [
   {
@@ -31,12 +32,14 @@ const ugcPhotos = [
 
 const SocialProof = () => (
   <section className="w-full max-w-7xl mx-auto pb-16 py-4 px-4 md:px-8">
+    <ScrollReveal direction="down">
     <h2 className="text-3xl md:text-5xl font-semibold text-center mb-10 font-serif text-primary">
       As Seen On You
     </h2>
+    </ScrollReveal>
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
       {ugcPhotos.filter(photo => photo.instaUrl).map((photo, idx) => (
-        <div key={idx} className="flex flex-col items-center">
+        <ScrollReveal key={idx} delay={idx * 0.1} className="flex flex-col items-center" width="100%">
           <div className="w-full aspect-[4/5] rounded-xl overflow-hidden shadow-lg bg-white flex items-center justify-center">
             <iframe
               src={`https://www.instagram.com/reel/${photo.instaUrl.split('/reel/')[1]?.replace(/\/$/, '')}/embed`}
@@ -53,7 +56,7 @@ const SocialProof = () => (
           >
             View Product
           </Link>
-        </div>
+        </ScrollReveal>
       ))}
     </div>
   </section>
