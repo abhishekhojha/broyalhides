@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 interface Product {
   id: string;
@@ -96,11 +97,16 @@ const ProductCard = ({ product }: { product: Product }) => (
   </div>
 );
 
+
+
 const FeaturedProducts = () => (
   <section className="w-full max-w-7xl mx-auto pb-16 px-4 md:px-8">
+    <ScrollReveal direction="down">
     <h2 className="text-3xl md:text-5xl text-center mb-10 font-serif text-primary font-semibold">
       New Arrivals
     </h2>
+  </ScrollReveal>
+  <ScrollReveal direction="up" delay={0.2} width="100%">
     <div className="overflow-x-auto scrollbar-hide">
       <div className="flex gap-4 min-w-full pb-2 px-2">
         {products.map((product) => (
@@ -108,6 +114,7 @@ const FeaturedProducts = () => (
         ))}
       </div>
     </div>
+    </ScrollReveal>
   </section>
 );
 

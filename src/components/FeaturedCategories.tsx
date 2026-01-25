@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 interface CategoryBoxProps {
   image: string;
@@ -9,9 +10,9 @@ interface CategoryBoxProps {
 }
 
 const CategoryBox = ({ image, title, cta, href }: CategoryBoxProps) => (
-  <a
+  <Link
     href={href}
-    className="group relative flex-1 min-w-[220px] max-w-xs aspect-[4/5] overflow-hidden shadow-xl transition-transform bg-black/70"
+    className="group relative w-full h-full block aspect-[4/5] overflow-hidden shadow-xl transition-transform bg-black/70"
     style={{ textDecoration: 'none' }}
   >
     <Image
@@ -24,7 +25,7 @@ const CategoryBox = ({ image, title, cta, href }: CategoryBoxProps) => (
     <div className="relative z-10 flex flex-col justify-end h-full p-6 bg-gradient-to-t from-black/80 via-black/30 to-transparent text-center">
       <h3 className="text-2xl md:text-3xl font-semibold text-white mb-2 drop-shadow-lg font-serif">{title}</h3>
     </div>
-  </a>
+  </Link>
 );
 
 const categories = [
@@ -56,12 +57,21 @@ const categories = [
 
 const FeaturedCategories = () => (
   <section className="w-full max-w-7xl mx-auto py-16 px-4 md:px-8">
+    <ScrollReveal direction="down">
     <h2 className="text-3xl md:text-5xl text-center mb-10 font-serif text-primary font-semibold">
       Featured Categories
     </h2>
-    <div className="flex flex-col md:flex-row justify-center items-stretch">
-      {categories.map((cat) => (
-        <CategoryBox key={cat.title} {...cat} />
+    </ScrollReveal>
+    <div className="flex flex-col md:flex-row justify-center items-center gap-4">
+      {categories.map((cat, idx) => (
+        <ScrollReveal 
+          key={cat.title} 
+          delay={idx * 0.15} 
+          className="flex-1 min-w-[220px] max-w-xs"
+          width="100%"
+        >
+          <CategoryBox {...cat} />
+        </ScrollReveal>
       ))}
     </div>
   </section>
