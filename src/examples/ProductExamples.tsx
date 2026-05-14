@@ -175,7 +175,7 @@ export function ProductDetailsExample({ productId }: { productId: string }) {
   if (!product) return <div>Product not found</div>;
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8">
+    <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="grid md:grid-cols-2 gap-8">
         {/* Product Images */}
         <div>
@@ -214,11 +214,10 @@ export function ProductDetailsExample({ productId }: { productId: string }) {
                   <button
                     key={variant._id}
                     onClick={() => setSelectedVariant(variant._id)}
-                    className={`px-4 py-2 border rounded ${
-                      selectedVariant === variant._id
+                    className={`px-4 py-2 border rounded ${selectedVariant === variant._id
                         ? "bg-black text-white"
                         : "bg-white text-black"
-                    }`}
+                      }`}
                   >
                     {variant.attributes.map((attr) => attr.value).join(" / ")}
                   </button>

@@ -20,7 +20,7 @@ import React, {
 } from "react";
 import { useGetProfileQuery } from "@/store/slices/authSlice";
 import { useGetCartQuery } from "@/store/slices/cartSlice";
-import { useGetCategoriesQuery } from "@/store/slices/categoriesSlice";
+import { useGetPublicCategoriesQuery } from "@/store/slices/publicSlice";
 import type { Category } from "@/types/category";
 
 // Category node with children for hierarchy
@@ -65,7 +65,7 @@ const Navbar = () => {
   });
 
   // Fetch categories for mega menu
-  const { data: categoriesData } = useGetCategoriesQuery();
+  const { data: categoriesData } = useGetPublicCategoriesQuery();
 
   // Build category hierarchy from flat array
   const categoryHierarchy = useMemo(() => {

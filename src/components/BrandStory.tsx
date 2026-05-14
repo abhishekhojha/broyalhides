@@ -8,14 +8,14 @@ const BrandStory = () => (
     {/* Image Side */}
     <ScrollReveal direction="right" className="flex-1 w-full max-w-lg">
       <div className="relative aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
-      <Image
-        src="https://images.unsplash.com/photo-1665168920013-4b5a1ed81b6e?q=80&w=2731&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-        alt="Craftsman working on leather"
-        fill
-        className="object-cover object-center"
-        priority={false}
-      />
-    </div>
+        <Image
+          src="https://images.unsplash.com/photo-1665168920013-4b5a1ed81b6e?q=80&w=2731&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          alt="Craftsman working on leather"
+          fill
+          className="object-cover object-center"
+          priority={false}
+        />
+      </div>
     </ScrollReveal>
     {/* Text Side */}
     <ScrollReveal direction="left" className="flex-1 w-full max-w-xl flex flex-col items-start justify-center">
@@ -28,7 +28,7 @@ const BrandStory = () => (
         design for products that last. Our commitment to quality and sustainable
         sourcing ensures you wear more than fashion—you wear a legacy.
       </p>
-      <Link href="#about" className="py-4 px-6 bg-gray-900 text-white rounded-md">Learn Our Story</Link>
+      <Link href="/about" className="py-4 px-6 bg-gray-900 text-white rounded-md">Learn Our Story</Link>
     </ScrollReveal>
   </section>
 );

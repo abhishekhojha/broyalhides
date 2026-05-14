@@ -384,7 +384,7 @@ export default function CartPage() {
               <Package className="w-6 h-6 text-white" />
             </div>
             <h3 className="font-semibold text-gray-900">Free Shipping</h3>
-            <p className="text-sm text-gray-600">On orders above ₹50,000</p>
+            <p className="text-sm text-gray-600">On orders above ₹1,000</p>
           </div>
           <div className="bg-white border border-gray-100 rounded-lg p-6 text-center space-y-2">
             <div className="w-12 h-12 bg-black rounded-full flex items-center justify-center mx-auto mb-3">

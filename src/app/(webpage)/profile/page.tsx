@@ -58,7 +58,7 @@ export default function ProfilePage() {
 
   return (
     <main className="bg-gradient-to-br from-white via-gray-50 to-gray-100 px-4 pt-36 pb-24">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         {/* Page Title */}
         <h1 className="text-4xl font-bold text-gray-900 mb-8">
           Account Settings
@@ -116,9 +116,9 @@ export default function ProfilePage() {
                   <span className="font-medium text-gray-900">
                     {user?.createdAt
                       ? new Date(user.createdAt).toLocaleDateString("en-US", {
-                          month: "short",
-                          year: "numeric",
-                        })
+                        month: "short",
+                        year: "numeric",
+                      })
                       : "N/A"}
                   </span>
                 </div>
@@ -143,9 +143,8 @@ export default function ProfilePage() {
                   onClick={() => setIsEditing(!isEditing)}
                   size="sm"
                   variant={isEditing ? "default" : "outline"}
-                  className={`cursor-pointer ${
-                    isEditing ? "bg-black text-white hover:bg-gray-900" : ""
-                  }`}
+                  className={`cursor-pointer ${isEditing ? "bg-black text-white hover:bg-gray-900" : ""
+                    }`}
                 >
                   {isEditing ? (
                     <>

@@ -120,7 +120,7 @@ export default function OrderDetailPage() {
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-white via-gray-50 to-gray-100 px-4 pt-24 pb-12">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="flex items-center gap-4 mb-8">
           <Link href="/orders">
@@ -355,11 +355,10 @@ export default function OrderDetailPage() {
                   <div>
                     <p className="text-sm text-gray-500">Status</p>
                     <Badge
-                      className={`mt-1 ${
-                        order.paymentStatus === "paid"
+                      className={`mt-1 ${order.paymentStatus === "paid"
                           ? "bg-green-100 text-green-800"
                           : "bg-yellow-100 text-yellow-800"
-                      }`}
+                        }`}
                     >
                       {order.paymentStatus}
                     </Badge>

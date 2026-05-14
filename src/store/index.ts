@@ -5,6 +5,7 @@ import { cartApi } from "./slices/cartSlice";
 import { checkoutApi } from "./slices/checkoutSlice";
 import { categoriesApi } from "./slices/categoriesSlice";
 import { couponsApi } from "./slices/couponsSlice";
+import { publicApi } from "./slices/publicSlice";
 
 export const store = configureStore({
   reducer: {
@@ -14,6 +15,7 @@ export const store = configureStore({
     [checkoutApi.reducerPath]: checkoutApi.reducer,
     [categoriesApi.reducerPath]: categoriesApi.reducer,
     [couponsApi.reducerPath]: couponsApi.reducer,
+    [publicApi.reducerPath]: publicApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat(
@@ -22,7 +24,8 @@ export const store = configureStore({
       cartApi.middleware,
       checkoutApi.middleware,
       categoriesApi.middleware,
-      couponsApi.middleware
+      couponsApi.middleware,
+      publicApi.middleware
     ),
 });
 

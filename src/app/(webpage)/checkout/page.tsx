@@ -126,10 +126,11 @@ export default function CheckoutPage() {
   const handleRazorpayPayment = (
     orderId: string,
     razorpayOrderId: string,
-    amount: number
+    amount: number,
+    key?: string
   ) => {
     const options = {
-      key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "",
+      key: key || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "",
       amount: amount * 100, // Amount in paise
       currency: "INR",
       name: "BroyalHides",
@@ -214,7 +215,8 @@ export default function CheckoutPage() {
       handleRazorpayPayment(
         response.order._id,
         response.razorpayOrderId!,
-        response.order.totalAmount
+        response.order.grandTotal,
+        response.key
       );
     } catch (error: any) {
       console.error("Checkout failed:", error);

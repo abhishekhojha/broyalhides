@@ -66,7 +66,7 @@ export const HeaderHero = () => {
           transition={{ duration: 0.6, delay: 0.8 }}
         >
       <Link
-        href="#explore"
+        href="/shop"
         className="group relative inline-flex items-center justify-center px-10 py-4 overflow-hidden rounded-full bg-white/10 backdrop-blur-sm text-white border border-white/20 transition-all duration-300 hover:bg-white/20 hover:scale-105 hover:shadow-[0_0_40px_-10px_rgba(255,255,255,0.3)]"
       >
         <span className="relative font-semibold tracking-wider uppercase text-sm">Explore Now</span>

@@ -33,9 +33,9 @@ const ugcPhotos = [
 const SocialProof = () => (
   <section className="w-full max-w-7xl mx-auto pb-16 py-4 px-4 md:px-8">
     <ScrollReveal direction="down">
-    <h2 className="text-3xl md:text-5xl font-semibold text-center mb-10 font-serif text-primary">
-      As Seen On You
-    </h2>
+      <h2 className="text-3xl md:text-5xl font-semibold text-center mb-10 font-serif text-primary">
+        As Seen On You
+      </h2>
     </ScrollReveal>
     <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
       {ugcPhotos.filter(photo => photo.instaUrl).map((photo, idx) => (
@@ -50,12 +50,12 @@ const SocialProof = () => (
               style={{ minHeight: 350, background: 'white' }}
             />
           </div>
-          <Link
+          {/* <Link
             href={photo.productHref}
             className="mt-2 text-xs text-primary underline hover:text-primary/80 transition-colors"
           >
             View Product
-          </Link>
+          </Link> */}
         </ScrollReveal>
       ))}
     </div>

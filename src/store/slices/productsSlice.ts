@@ -9,7 +9,7 @@ import type {
 } from "@/types/product";
 import type { SuccessResponse } from "@/types/api";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
 
 export const productsApi = createApi({
   reducerPath: "productsApi",
@@ -36,6 +36,7 @@ export const productsApi = createApi({
           params,
         };
       },
+      transformResponse: (response: { data: ProductsResponse }) => response.data,
       providesTags: (result) =>
         result
           ? [
@@ -51,12 +52,14 @@ export const productsApi = createApi({
     // GET product by ID
     getProductById: builder.query<{ product: Product }, string>({
       query: (id) => `/${id}`,
+      transformResponse: (response: { data: { product: Product } }) => response.data,
       providesTags: (result, error, id) => [{ type: "Product", id }],
     }),
 
     // GET product by slug
     getProductBySlug: builder.query<{ product: Product }, string>({
       query: (slug) => `/slug/${slug}`,
+      transformResponse: (response: { data: { product: Product } }) => response.data,
       providesTags: (result) =>
         result ? [{ type: "Product", id: result.product._id }] : [],
     }),
@@ -69,6 +72,7 @@ export const productsApi = createApi({
           method: "POST",
           body,
         }),
+        transformResponse: (response: { data: { product: Product } }) => response.data,
         invalidatesTags: [{ type: "Product", id: "LIST" }],
       }
     ),
@@ -83,6 +87,7 @@ export const productsApi = createApi({
         method: "PUT",
         body: updates,
       }),
+      transformResponse: (response: { data: { product: Product } }) => response.data,
       invalidatesTags: (result, error, { id }) => [
         { type: "Product", id },
         { type: "Product", id: "LIST" },
@@ -101,6 +106,7 @@ export const productsApi = createApi({
     // GET variants for a product
     getProductVariants: builder.query<{ variants: Variant[] }, string>({
       query: (productId) => `/${productId}/variants`,
+      transformResponse: (response: { data: { variants: Variant[] } }) => response.data,
       providesTags: (result, error, productId) =>
         result
           ? [
@@ -123,6 +129,7 @@ export const productsApi = createApi({
         method: "POST",
         body: variant,
       }),
+      transformResponse: (response: { data: { variant: Variant } }) => response.data,
       invalidatesTags: (result, error, { productId }) => [
         { type: "Variant", id: productId },
         { type: "Product", id: productId },
@@ -132,6 +139,7 @@ export const productsApi = createApi({
     // GET variant by ID
     getVariantById: builder.query<{ variant: Variant }, string>({
       query: (variantId) => `/variant/${variantId}`,
+      transformResponse: (response: { data: { variant: Variant } }) => response.data,
       providesTags: (result, error, id) => [{ type: "Variant", id }],
     }),
 
@@ -145,6 +153,7 @@ export const productsApi = createApi({
         method: "PUT",
         body: updates,
       }),
+      transformResponse: (response: { data: { variant: Variant } }) => response.data,
       invalidatesTags: (result, error, { variantId }) => [
         { type: "Variant", id: variantId },
       ],
@@ -159,6 +168,7 @@ export const productsApi = createApi({
         url: `/variant/${variantId}/${productId}`,
         method: "DELETE",
       }),
+      transformResponse: (response: { data: SuccessResponse }) => response.data,
       invalidatesTags: (result, error, { variantId, productId }) => [
         { type: "Variant", id: variantId },
         { type: "Product", id: productId },

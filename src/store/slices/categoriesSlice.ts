@@ -5,7 +5,7 @@ import type {
   CategoriesResponse,
 } from "@/types/category";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
 
 export const categoriesApi = createApi({
   reducerPath: "categoriesApi",
@@ -36,17 +36,20 @@ export const categoriesApi = createApi({
               { type: "Category", id: "LIST" },
             ]
           : [{ type: "Category", id: "LIST" }],
+      transformResponse: (response: { data: CategoriesResponse }) => response.data,
     }),
 
     // 2. Get Category by ID
     getCategoryById: builder.query<{ category: Category }, string>({
       query: (id) => `/${id}`,
+      transformResponse: (response: { data: { category: Category } }) => response.data,
       providesTags: (result, error, id) => [{ type: "Category", id }],
     }),
 
     // 3. Get Category by Slug
     getCategoryBySlug: builder.query<{ category: Category }, string>({
       query: (slug) => `/slug/${slug}`,
+      transformResponse: (response: { data: { category: Category } }) => response.data,
       providesTags: (result) =>
         result ? [{ type: "Category", id: result.category._id }] : [],
     }),
@@ -61,6 +64,7 @@ export const categoriesApi = createApi({
         method: "POST",
         body,
       }),
+      transformResponse: (response: { data: { message: string; category: Category } }) => response.data,
       invalidatesTags: [{ type: "Category", id: "LIST" }],
     }),
 
@@ -74,6 +78,7 @@ export const categoriesApi = createApi({
         method: "PUT",
         body: updates,
       }),
+      transformResponse: (response: { data: { message: string; category: Category } }) => response.data,
       invalidatesTags: (result, error, { id }) => [
         { type: "Category", id },
         { type: "Category", id: "LIST" },

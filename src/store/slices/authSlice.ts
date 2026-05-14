@@ -8,7 +8,7 @@ import type {
   UserProfile,
 } from "@/types/auth";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000";
 
 export const authApi = createApi({
   reducerPath: "authApi",
@@ -33,6 +33,7 @@ export const authApi = createApi({
         method: "POST",
         body,
       }),
+      transformResponse: (response: { data: { message: string } }) => response.data,
     }),
 
     // 2. Verify OTP
@@ -42,6 +43,7 @@ export const authApi = createApi({
         method: "POST",
         body,
       }),
+      transformResponse: (response: { data: AuthResponse }) => response.data,
       invalidatesTags: ["Profile"],
       async onQueryStarted(arg, { queryFulfilled }) {
         try {
@@ -62,6 +64,7 @@ export const authApi = createApi({
         method: "POST",
         body,
       }),
+      transformResponse: (response: { data: AuthResponse }) => response.data,
       invalidatesTags: ["Profile"],
       async onQueryStarted(arg, { queryFulfilled }) {
         try {
@@ -82,6 +85,7 @@ export const authApi = createApi({
         method: "POST",
         body,
       }),
+      transformResponse: (response: { data: AuthResponse }) => response.data,
       invalidatesTags: ["Profile"],
       async onQueryStarted(arg, { queryFulfilled }) {
         try {
@@ -98,6 +102,7 @@ export const authApi = createApi({
     // 5. Get Current User Profile
     getProfile: builder.query<{ user: UserProfile }, void>({
       query: () => "/me",
+      transformResponse: (response: { data: { user: UserProfile } }) => response.data,
       providesTags: ["Profile"],
     }),
   }),

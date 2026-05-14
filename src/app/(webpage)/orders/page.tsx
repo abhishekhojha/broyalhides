@@ -59,7 +59,7 @@ export default function OrdersPage() {
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-white via-gray-50 to-gray-100 px-4 pt-24 pb-12">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <div className="flex items-center justify-between mb-8">
           <h1 className="text-4xl font-bold text-gray-900">My Orders</h1>
           <p className="text-gray-600">

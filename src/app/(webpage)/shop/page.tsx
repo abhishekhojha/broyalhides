@@ -129,7 +129,7 @@ function ShopContent() {
     try {
       await addToCart({
         product: productId,
-        variant: null,
+        variant: undefined,
         quantity: 1,
       }).unwrap();
 
@@ -184,7 +184,7 @@ function ShopContent() {
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-gray-100 via-white to-gray-200 text-gray-900 border-b border-gray-200">
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1490367532201-b9bc1dc483f6?auto=format&fit=crop&w=1920&q=80')] opacity-10 bg-cover bg-center"></div>
-        <div className="relative max-w-6xl mx-auto px-6 pt-32 pb-16">
+        <div className="relative max-w-7xl mx-auto px-6 pt-32 pb-16">
           <Badge className="mb-6 bg-gray-900 text-white border-none">
             Limited Collection
           </Badge>
@@ -196,7 +196,7 @@ function ShopContent() {
       </section>
 
       {/* Shop Section */}
-      <section className="max-w-6xl mx-auto px-6 py-16">
+      <section className="max-w-7xl mx-auto px-6 py-16">
         <div className="mb-8">
           <h2 className="text-3xl font-bold">Featured Collection</h2>
           <p className="text-gray-500 mt-1">
@@ -310,20 +310,18 @@ function ShopContent() {
                         <Button
                           size="icon"
                           variant="secondary"
-                          className={`absolute top-4 right-4 rounded-full shadow-md backdrop-blur-sm border transition-all duration-300 cursor-pointer ${
-                            favorites.has(product._id)
-                              ? "bg-black text-white hover:bg-gray-900"
-                              : "bg-white/80 text-gray-700 hover:bg-gray-200"
-                          }`}
+                          className={`absolute top-4 right-4 rounded-full shadow-md backdrop-blur-sm border transition-all duration-300 cursor-pointer ${favorites.has(product._id)
+                            ? "bg-black text-white hover:bg-gray-900"
+                            : "bg-white/80 text-gray-700 hover:bg-gray-200"
+                            }`}
                           onClick={(e) => {
                             e.preventDefault();
                             toggleFavorite(product._id);
                           }}
                         >
                           <Heart
-                            className={`w-4 h-4 transition-colors ${
-                              favorites.has(product._id) ? "fill-current" : ""
-                            }`}
+                            className={`w-4 h-4 transition-colors ${favorites.has(product._id) ? "fill-current" : ""
+                              }`}
                           />
                         </Button>
                       )}
@@ -442,9 +440,8 @@ function ShopContent() {
                       key={i + 1}
                       onClick={() => setPage(i + 1)}
                       variant={page === i + 1 ? "default" : "outline"}
-                      className={`cursor-pointer ${
-                        page === i + 1 ? "bg-black text-white" : ""
-                      }`}
+                      className={`cursor-pointer ${page === i + 1 ? "bg-black text-white" : ""
+                        }`}
                     >
                       {i + 1}
                     </Button>
@@ -489,8 +486,9 @@ function ShopContent() {
               <Button
                 size="lg"
                 className="bg-black text-white hover:bg-gray-800 transition-colors cursor-pointer"
+                onClick={() => router.push("/about")}
               >
-                Explore Collection <ChevronRight className="ml-2 w-4 h-4" />
+                Our Craftsmanship <ChevronRight className="ml-2 w-4 h-4" />
               </Button>
             </div>
             <div className="hidden md:block relative">

@@ -1,14 +1,18 @@
+"use client";
+
+import { useRouter } from "next/navigation";
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
-import {  CheckCircle, MapPin } from "lucide-react";
+import { CheckCircle, MapPin } from "lucide-react";
 import BookingVisit from "./booking";
 
 export default function AboutPage() {
+  const router = useRouter();
   return (
     <main className="min-h-screen bg-gray-50 text-slate-900">
-      <section className="max-w-6xl mx-auto px-6 pb-20 pt-32">
+      <section className="max-w-7xl mx-auto px-6 pb-20 pt-32">
         {/* Hero */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div>
@@ -24,8 +28,10 @@ export default function AboutPage() {
             </p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button>Shop Shoes</Button>
-              <Button variant="outline">Explore Jackets</Button>
+              <Button onClick={() => {
+                router.push("/shop")
+              }}>Shop Shoes</Button>
+              <Button variant="outline" onClick={() => router.push("/shop?category=jackets")}>Explore Jackets</Button>
             </div>
           </div>
 

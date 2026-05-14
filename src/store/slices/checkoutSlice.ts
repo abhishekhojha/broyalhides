@@ -33,6 +33,7 @@ export const checkoutApi = createApi({
         method: "POST",
         body,
       }),
+      transformResponse: (response: { data: CheckoutResponse }) => response.data,
       invalidatesTags: ["Order"],
     }),
 
@@ -46,6 +47,8 @@ export const checkoutApi = createApi({
         method: "POST",
         body,
       }),
+      transformResponse: (response: { data: PaymentVerifyResponse }) =>
+        response.data,
       invalidatesTags: ["Order"],
     }),
 
@@ -58,6 +61,7 @@ export const checkoutApi = createApi({
         url: "/orders",
         params: params || {},
       }),
+      transformResponse: (response: { data: OrdersResponse }) => response.data,
       providesTags: (result) =>
         result
           ? [
@@ -73,6 +77,8 @@ export const checkoutApi = createApi({
     // 4. Get Order by ID
     getOrderById: builder.query<{ order: Order }, string>({
       query: (id) => `/orders/${id}`,
+      transformResponse: (response: { data: { order: Order } }) =>
+        response.data,
       providesTags: (result, error, id) => [{ type: "Order", id }],
     }),
 
@@ -94,6 +100,8 @@ export const checkoutApi = createApi({
         method: "PUT",
         body,
       }),
+      transformResponse: (response: { data: { order: Order } }) =>
+        response.data,
       invalidatesTags: (result, error, { id }) => [
         { type: "Order", id },
         { type: "Order", id: "LIST" },

@@ -38,7 +38,7 @@ export interface OrderItem {
 }
 
 export interface Order {
-  totalAmount: number;
+  total: number;
   _id: string;
   user: string;
   items: OrderItem[];

@@ -29,46 +29,51 @@ export const cartApi = createApi({
     // 1. Get Cart
     getCart: builder.query<Cart, void>({
       query: () => "",
+      transformResponse: (response: { data: Cart }) => response.data,
       providesTags: ["Cart"],
     }),
 
     // 2. Add to Cart
-    addToCart: builder.mutation<CartResponse, AddToCartRequest>({
+    addToCart: builder.mutation<Cart, AddToCartRequest>({
       query: (body) => ({
         url: "/add",
         method: "POST",
         body,
       }),
+      transformResponse: (response: { data: Cart }) => response.data,
       invalidatesTags: ["Cart"],
     }),
 
     // 3. Update Cart Item
-    updateCartItem: builder.mutation<CartResponse, UpdateCartRequest>({
+    updateCartItem: builder.mutation<Cart, UpdateCartRequest>({
       query: (body) => ({
         url: "/update",
         method: "PUT",
         body,
       }),
+      transformResponse: (response: { data: Cart }) => response.data,
       invalidatesTags: ["Cart"],
     }),
 
     // 4. Remove Cart Item
-    removeCartItem: builder.mutation<CartResponse, RemoveItemRequest>({
+    removeCartItem: builder.mutation<Cart, RemoveItemRequest>({
       query: (body) => ({
         url: "/remove",
         method: "DELETE",
         body,
       }),
+      transformResponse: (response: { data: Cart }) => response.data,
       invalidatesTags: ["Cart"],
     }),
 
     // 5. Sync Cart
-    syncCart: builder.mutation<CartResponse, SyncCartRequest>({
+    syncCart: builder.mutation<Cart, SyncCartRequest>({
       query: (body) => ({
         url: "/sync",
         method: "POST",
         body,
       }),
+      transformResponse: (response: { data: Cart }) => response.data,
       invalidatesTags: ["Cart"],
     }),
   }),
